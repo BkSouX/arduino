@@ -70,7 +70,8 @@ bool MqttClient::begin(String uri) {
   port = 0;
 
   char *serverPort = NULL;
-  char *buf = (char *)this->uri.c_str();
+  String uriCopy = this->uri;
+  char *buf = (char *)uriCopy.c_str();
   if (hasUser) {
     // mqtt://<Username>:<Password>@<Host>:<Port>
     char *userPass = strtok(buf, "@");
